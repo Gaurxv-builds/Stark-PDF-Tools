@@ -1,0 +1,1 @@
+module.exports={darkMode:'class',content:['./index.html','./*.js'],theme:{extend:{fontFamily:{sans:['system-ui','sans-serif'],display:['system-ui','sans-serif'],mono:['ui-monospace','monospace']},colors:{brand:{500:'#2be8f3',600:'#0891b2',gold:'#e2ad6b'}}}}};

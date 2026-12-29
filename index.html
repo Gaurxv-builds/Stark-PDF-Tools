@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Gaurxv-PDF-Verse — Stark Local PDF Super-Studio</title>
+  <link id="arc-favicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 320'%3E%3Cdefs%3E%3CradialGradient id='g'%3E%3Cstop stop-color='%231ac9d9' stop-opacity='.4'/%3E%3Cstop offset='1' stop-color='%231ac9d9' stop-opacity='0'/%3E%3C/radialGradient%3E%3CradialGradient id='c'%3E%3Cstop stop-color='%23f2ffff'/%3E%3Cstop offset='.23' stop-color='%23a6f7ff'/%3E%3Cstop offset='.52' stop-color='%232bdded'/%3E%3Cstop offset='1' stop-color='%230a6c89'/%3E%3C/radialGradient%3E%3C/defs%3E%3Cg transform='translate(160 160)'%3E%3Ccircle r='154' fill='url(%23g)'/%3E%3Ccircle r='126' fill='%23040a12' stroke='%232be8f3' stroke-width='10'/%3E%3Cg%3E%3CanimateTransform attributeName='transform' type='rotate' from='0' to='360' dur='8s' repeatCount='indefinite'/%3E%3Ccircle r='102' fill='none' stroke='%232be8f3' stroke-width='16' stroke-dasharray='58 28 22 34'/%3E%3C/g%3E%3Cg%3E%3CanimateTransform attributeName='transform' type='rotate' from='360' to='0' dur='5s' repeatCount='indefinite'/%3E%3Ccircle r='74' fill='none' stroke='%23e2ad6b' stroke-width='14' stroke-dasharray='42 46'/%3E%3C/g%3E%3Ccircle r='44' fill='url(%23c)'%3E%3Canimate attributeName='opacity' values='.78;1;.78' dur='2.4s' repeatCount='indefinite'/%3E%3C/circle%3E%3C/g%3E%3C/svg%3E" />
+
+  <link rel="stylesheet" href="/assets/styles.css">
+  <meta name="description" content="Free browser-based PDF utilities. Merge, organize, convert and compress documents without uploading them.">
+
+</head>
+<body class="min-h-screen flex flex-col antialiased">
+  <div class="fixed inset-0 z-30 hud-scanline" aria-hidden="true"></div>
+  <div class="hud-grid-bg" aria-hidden="true"></div>
+  <div class="aurora-wrap" aria-hidden="true">
+    <div class="aurora-orb orb-indigo"></div>
+    <div class="aurora-orb orb-crimson"></div>
+    <div class="aurora-orb orb-teal"></div>
+  </div>
+
+  <!-- Navbar -->
+  <header class="sticky top-0 z-40 glass-nav">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 min-h-16 py-2 flex items-center justify-between gap-2">
+      <button onclick="closeWorkspace()" class="flex items-center gap-2 group min-w-0">
+        <div class="w-9 h-9 sm:w-11 sm:h-11 rounded-xl bg-slate-950/70 border border-cyan-400/35 p-0.5 flex items-center justify-center shadow-lg shadow-cyan-500/20 group-hover:scale-105 transition shrink-0">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" class="w-full h-full">
+            <defs>
+              <radialGradient id="glow-nav"><stop stop-color="#1ac9d9" stop-opacity=".35"/><stop offset="1" stop-color="#1ac9d9" stop-opacity="0"/></radialGradient>
+              <radialGradient id="core-nav"><stop stop-color="#f2ffff"/><stop offset=".23" stop-color="#a6f7ff"/><stop offset=".52" stop-color="#2bdded"/><stop offset="1" stop-color="#0a6c89"/></radialGradient>
+              <filter id="bloom-nav"><feGaussianBlur stdDeviation="4" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+            </defs>
+            <g transform="translate(160 160)">
+              <circle r="155" fill="url(#glow-nav)"/>
+              <circle r="129" stroke="#174657" fill="none"/>
+              <circle r="118" stroke="#62dbe9" stroke-dasharray="1 8" fill="none" opacity=".7"/>
+              <g><animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="24s" repeatCount="indefinite"/><circle r="108" fill="none" stroke="#2be8f3" stroke-width="2" stroke-dasharray="89 27 16 36 45 126" filter="url(#bloom-nav)"/><circle cx="108" r="4.5" fill="#e1faff"/><circle cx="-108" r="4.5" fill="#e6b46b"/></g>
+              <circle r="95" fill="none" stroke="#4d7c8c" stroke-dasharray="13 6" stroke-width="4"/>
+              <g><animateTransform attributeName="transform" type="rotate" from="360" to="0" dur="16s" repeatCount="indefinite"/><circle r="80" fill="none" stroke="#e2ad6b" stroke-width="3" stroke-dasharray="54 72"/><path d="M0 -73L8 -62H-8Z M0 73L8 62H-8Z" fill="#e2ad6b"/></g>
+              <circle r="67" fill="#06121d" stroke="#2ddbe9" stroke-width="2"/>
+              <g filter="url(#bloom-nav)"><animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="11s" repeatCount="indefinite"/><circle r="55" fill="none" stroke="#38dbe8" stroke-width="7" stroke-dasharray="25 9"/><circle r="43" fill="none" stroke="#b1f9fb" stroke-dasharray="4 5"/></g>
+              <circle r="34" fill="url(#core-nav)" filter="url(#bloom-nav)"><animate attributeName="opacity" values=".77;1;.77" dur="3s" repeatCount="indefinite"/></circle>
+              <circle r="16" fill="#e2ffff" opacity=".9"><animate attributeName="r" values="18;23;18" dur="3s" repeatCount="indefinite"/></circle>
+              <path d="M0 -139V-130 M0 130V139 M-139 0H-130 M130 0H139" stroke="#85e4f0" stroke-width="2"/>
+            </g>
+          </svg>
+        </div>
+        <div class="text-left leading-tight truncate">
+          <span class="font-hud font-extrabold text-xs sm:text-base tracking-wider block truncate">GAURXV<span class="text-[#2be8f3]">-PDF-</span><span class="text-[#e2ad6b]">VERSE</span></span>
+          <span class="text-[11px] text-cyan-300/75 font-mono hidden md:block">STARK LOCAL ENGINE • SQL VAULT</span>
+        </div>
+      </button>
+
+      <div class="flex-1 max-w-md hidden lg:block">
+        <div class="relative">
+          <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z"/></svg>
+          <input id="tool-search" type="text" placeholder="Search 32 tools (merge, invert, target kb, n-up)..." oninput="renderTools()" class="w-full pl-10 pr-16 py-2 rounded-xl bg-white/40 dark:bg-slate-950/50 border border-slate-300/60 dark:border-cyan-400/20 focus:border-[#2be8f3] text-sm outline-none transition" />
+          <kbd class="absolute right-2.5 top-1/2 -translate-y-1/2 px-1.5 py-0.5 text-[10px] font-mono rounded bg-slate-200/70 dark:bg-white/10 text-slate-500 dark:text-cyan-200/70">⌘K</kbd>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <button onclick="openPipelineModal()" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-cyan-500/15 border border-cyan-400/40 text-cyan-700 dark:text-cyan-200 hover:bg-cyan-500/25 text-xs font-semibold transition">
+          <span>Pipeline</span>
+        </button>
+        <button onclick="toggleVault(true)" class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-xl bg-amber-500/15 border border-amber-400/45 text-amber-800 dark:text-amber-200 hover:bg-amber-500/25 text-xs font-semibold transition">
+          <span>Vault</span>
+          <span id="vault-badge" class="font-mono px-1.5 py-0.5 rounded bg-black/15 dark:bg-black/40 text-[10px]">0</span>
+        </button>
+        <button id="sfx-toggle" onclick="toggleSfx()" class="hidden md:inline-flex px-2.5 py-1.5 rounded-xl border border-slate-300/60 dark:border-cyan-400/25 text-xs font-mono text-slate-600 dark:text-cyan-200 hover:bg-slate-200/50 dark:hover:bg-white/10 transition">SFX: ON</button>
+        <button id="theme-toggle" onclick="toggleTheme()" class="p-2 rounded-xl border border-slate-300/60 dark:border-cyan-400/25 hover:bg-slate-200/50 dark:hover:bg-white/10 transition" title="Toggle Dark/Light Theme">
+          <svg class="w-4 h-4 hidden dark:block text-amber-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386l-1.591 1.591M21 12h-2.25m-.386 6.364l-1.591 1.591M12 18.75V21m-4.773-4.227l-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0z"/></svg>
+          <svg class="w-4 h-4 block dark:hidden text-slate-700" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21.752 15.002A9.718 9.718 0 0118 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 003 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 009.002-5.998z"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-3.5 sm:px-6 py-5 sm:py-9">
+    <!-- Hero -->
+    <section class="max-w-5xl mx-auto mb-6 sm:mb-9 anim-fade-up glass-panel hud-frame rounded-2xl sm:rounded-3xl p-4 sm:p-8 lg:p-10 flex flex-col sm:flex-row items-center gap-4 sm:gap-9 lg:gap-12">
+      <div class="relative w-24 h-24 sm:w-44 sm:h-44 lg:w-52 lg:h-52 shrink-0 flex items-center justify-center">
+        <div class="absolute inset-2 rounded-full bg-cyan-400/15 blur-2xl pointer-events-none"></div>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" class="w-full h-full relative z-10 drop-shadow-[0_0_24px_rgba(43,232,243,0.3)]">
+          <defs>
+            <radialGradient id="glow-hero"><stop stop-color="#1ac9d9" stop-opacity=".35"/><stop offset="1" stop-color="#1ac9d9" stop-opacity="0"/></radialGradient>
+            <radialGradient id="core-hero"><stop stop-color="#f2ffff"/><stop offset=".23" stop-color="#a6f7ff"/><stop offset=".52" stop-color="#2bdded"/><stop offset="1" stop-color="#0a6c89"/></radialGradient>
+            <filter id="bloom-hero"><feGaussianBlur stdDeviation="4" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+          </defs>
+          <g transform="translate(160 160)">
+            <circle r="155" fill="url(#glow-hero)"/>
+            <circle r="129" stroke="#174657" fill="none"/>
+            <circle r="118" stroke="#62dbe9" stroke-dasharray="1 8" fill="none" opacity=".7"/>
+            <g><animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="24s" repeatCount="indefinite"/><circle r="108" fill="none" stroke="#2be8f3" stroke-width="2" stroke-dasharray="89 27 16 36 45 126" filter="url(#bloom-hero)"/><circle cx="108" r="4.5" fill="#e1faff"/><circle cx="-108" r="4.5" fill="#e6b46b"/></g>
+            <circle r="95" fill="none" stroke="#4d7c8c" stroke-dasharray="13 6" stroke-width="4"/>
+            <g><animateTransform attributeName="transform" type="rotate" from="360" to="0" dur="16s" repeatCount="indefinite"/><circle r="80" fill="none" stroke="#e2ad6b" stroke-width="3" stroke-dasharray="54 72"/><path d="M0 -73L8 -62H-8Z M0 73L8 62H-8Z" fill="#e2ad6b"/></g>
+            <circle r="67" fill="#06121d" stroke="#2ddbe9" stroke-width="2"/>
+            <g filter="url(#bloom-hero)"><animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="11s" repeatCount="indefinite"/><circle r="55" fill="none" stroke="#38dbe8" stroke-width="7" stroke-dasharray="25 9"/><circle r="43" fill="none" stroke="#b1f9fb" stroke-dasharray="4 5"/></g>
+            <circle r="34" fill="url(#core-hero)" filter="url(#bloom-hero)"><animate attributeName="opacity" values=".77;1;.77" dur="3s" repeatCount="indefinite"/></circle>
+            <circle r="16" fill="#e2ffff" opacity=".9"><animate attributeName="r" values="18;23;18" dur="3s" repeatCount="indefinite"/></circle>
+            <path d="M0 -139V-130 M0 130V139 M-139 0H-130 M130 0H139" stroke="#85e4f0" stroke-width="2"/>
+          </g>
+        </svg>
+      </div>
+
+      <div class="flex-1 text-center sm:text-left min-w-0">
+        <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-cyan-500/10 border border-cyan-400/35 text-cyan-700 dark:text-cyan-300 text-[10px] sm:text-[11px] font-mono mb-2.5">
+          <span class="w-2 h-2 rounded-full bg-cyan-400 animate-pulse shrink-0"></span>
+          MARK LXXXV • ZERO CLOUD UPLOADS
+        </div>
+        <h1 class="font-hud text-2xl sm:text-4xl lg:text-[42px] font-extrabold tracking-tight leading-[1.12]">
+          Gaurxv<span class="text-[#0891b2] dark:text-[#2be8f3]">-PDF-</span><span class="text-[#c88a36] dark:text-[#e2ad6b]">Verse</span>
+        </h1>
+        <p class="mt-2.5 text-xs sm:text-[15px] text-slate-600 dark:text-cyan-100/75 leading-relaxed max-w-xl">
+          32 local PDF tools — compression, conversion, page organization, pipeline chaining and an optional <strong>SQLite Vault</strong>. Files are not uploaded; browser storage is optional.
+        </p>
+        <div class="mt-4 sm:mt-5 grid grid-cols-3 sm:flex flex-wrap items-center justify-center sm:justify-start gap-2">
+          <button onclick="openTool('merge')" class="px-4 py-2.5 rounded-xl bg-cyan-400 text-slate-950 font-semibold text-sm">Merge PDFs</button>
+          <button onclick="openTool('target-compress')" class="px-3 sm:px-4 py-2.5 rounded-xl bg-cyan-500/10 border border-cyan-400/35 text-cyan-800 dark:text-cyan-200 hover:bg-cyan-500/20 font-semibold text-[11px] sm:text-sm transition">Target KB</button>
+          <button onclick="openTool('size-analyzer')" class="px-3 sm:px-4 py-2.5 rounded-xl bg-amber-500/10 border border-amber-400/40 text-amber-800 dark:text-amber-200 hover:bg-amber-500/20 font-semibold text-[11px] sm:text-sm transition">Analyzer</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Mobile Search & Quick Pipeline -->
+    <div class="lg:hidden flex items-center gap-2 mb-4">
+      <input id="tool-search-mobile" type="text" placeholder="Search 32 local tools..." oninput="syncMobileSearch(this.value)" class="flex-1 min-w-0 px-3.5 py-2.5 rounded-xl glass-panel text-sm outline-none focus:border-[#2be8f3]" />
+      <button onclick="openPipelineModal()" class="sm:hidden px-3 py-2.5 rounded-xl bg-cyan-500/15 border border-cyan-400/40 text-cyan-200 text-xs font-semibold shrink-0">Pipeline</button>
+    </div>
+
+    <!-- Category Tabs (horizontal scroll on mobile, wrap on desktop) -->
+    <div id="category-tabs" class="flex sm:flex-wrap items-center sm:justify-center gap-2 mb-6 sm:mb-8 overflow-x-auto no-scrollbar pb-1 anim-fade-up" style="animation-delay:80ms"></div>
+
+    <!-- Tools Grid -->
+    <section id="tools-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3 sm:gap-4"></section>
+
+    <div id="tools-empty" class="hidden text-center py-16">
+      <p class="text-base font-semibold text-slate-500">No matching tools found.</p>
+      <button onclick="resetSearch()" class="mt-2 text-sm text-[#0891b2] dark:text-[#2be8f3] font-semibold hover:underline">Clear search</button>
+    </div>
+  </main>
+
+  <!-- Workspace Modal -->
+  <div id="workspace-backdrop" class="hidden fixed inset-0 z-50 bg-slate-950/65 backdrop-blur-sm flex items-end sm:items-start justify-center overflow-y-auto p-0 sm:p-6">
+    <div id="workspace-modal" class="glass-panel rounded-t-3xl sm:rounded-2xl w-full max-w-5xl max-h-[92dvh] sm:max-h-none overflow-y-auto my-0 sm:my-auto p-4 sm:p-8 anim-modal-in relative">
+      <div class="flex items-start justify-between gap-3 pb-4 sm:pb-5 border-b border-slate-300/30 dark:border-white/10 mb-5 sm:mb-6 sticky top-0 bg-inherit z-10">
+        <div class="flex items-center gap-3 min-w-0">
+          <div id="ws-icon" class="w-10 h-10 sm:w-12 sm:h-12 rounded-xl flex items-center justify-center shrink-0 p-2"></div>
+          <div class="min-w-0">
+            <div class="flex items-center gap-2 flex-wrap">
+              <h2 id="ws-title" class="text-lg sm:text-2xl font-extrabold truncate">Tool Name</h2>
+              <span id="ws-cat" class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-slate-200/70 dark:bg-white/10 text-slate-600 dark:text-slate-300">Category</span>
+            </div>
+            <p id="ws-desc" class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-0.5 line-clamp-2">Description</p>
+          </div>
+        </div>
+        <button onclick="closeWorkspace()" class="p-2 rounded-xl hover:bg-slate-200/60 dark:hover:bg-white/10 transition shrink-0" title="Close (Esc)">✕</button>
+      </div>
+      <div id="ws-body"></div>
+      <div id="ws-progress" class="hidden mt-6">
+        <div class="flex items-center justify-between text-xs font-semibold mb-1.5">
+          <span id="ws-progress-label">Processing...</span>
+          <span id="ws-progress-pct" class="font-mono">0%</span>
+        </div>
+        <div class="w-full h-2.5 rounded-full bg-slate-200/70 dark:bg-white/10 overflow-hidden">
+          <div id="ws-progress-bar" class="h-full progress-shimmer rounded-full transition-all duration-300" style="width:0%"></div>
+        </div>
+      </div>
+      <div id="ws-result" class="hidden mt-6 p-4 sm:p-5 rounded-2xl bg-emerald-500/10 border border-emerald-500/30"></div>
+    </div>
+  </div>
+
+  <!-- Pipeline Modal -->
+  <div id="pipeline-backdrop" class="hidden fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-sm flex items-end sm:items-center justify-center p-2 sm:p-4">
+    <div class="glass-panel rounded-t-3xl sm:rounded-2xl w-full max-w-2xl p-5 sm:p-6 anim-modal-in space-y-4 border border-cyan-400/35">
+      <div class="flex items-center justify-between border-b border-cyan-400/20 pb-3">
+        <div>
+          <h3 class="font-hud font-bold text-base sm:text-lg text-cyan-700 dark:text-cyan-200">Batch Pipeline Builder</h3>
+          <p class="text-[11px] sm:text-xs text-slate-500 dark:text-cyan-100/60 font-mono">Chain local operations in sequence &amp; download the processed PDF</p>
+        </div>
+        <button onclick="closePipelineModal()" class="p-1.5 rounded-lg hover:bg-white/10">✕</button>
+      </div>
+      <div id="dz-pipe" class="dropzone rounded-2xl p-5 sm:p-7 text-center cursor-pointer hover:border-[#2be8f3]" onclick="document.getElementById('dz-pipe-input').click()">
+        <input id="dz-pipe-input" type="file" accept=".pdf" class="hidden" />
+        <p class="text-sm font-bold">Drop a PDF for Pipeline Execution</p>
+        <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Runs every selected step below in memory</p>
+      </div>
+      <div class="grid sm:grid-cols-2 gap-2.5 text-xs font-mono">
+        <label class="flex items-center gap-2 p-2.5 rounded-xl bg-slate-950/50 border border-cyan-400/20"><input id="pipe-clean" type="checkbox" checked class="accent-cyan-400"/> 1. Repair &amp; Clean Metadata</label>
+        <label class="flex items-center gap-2 p-2.5 rounded-xl bg-slate-950/50 border border-cyan-400/20"><input id="pipe-rot" type="checkbox" class="accent-cyan-400"/> 2. Rotate 90° Clockwise</label>
+        <label class="flex items-center gap-2 p-2.5 rounded-xl bg-slate-950/50 border border-cyan-400/20"><input id="pipe-wm" type="checkbox" checked class="accent-cyan-400"/> 3. Stamp "DRAFT" Watermark</label>
+        <label class="flex items-center gap-2 p-2.5 rounded-xl bg-slate-950/50 border border-cyan-400/20"><input id="pipe-num" type="checkbox" checked class="accent-cyan-400"/> 4. Add Footer Page Numbers</label>
+      </div>
+      <div id="pipe-status" class="text-xs font-mono text-cyan-300"></div>
+      <div class="flex justify-end gap-2">
+        <button onclick="closePipelineModal()" class="px-4 py-2 rounded-xl border border-white/15 text-xs font-bold">Cancel</button>
+        <button onclick="runPipeline()" class="px-5 py-2 rounded-xl bg-cyan-400/20 border border-cyan-300 text-cyan-100 text-xs font-bold hover:bg-cyan-400/35">Run Pipeline</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SQLite Vault Drawer -->
+  <div id="vault-overlay" onclick="toggleVault(false)" class="fixed inset-0 bg-black/65 backdrop-blur-sm z-50 hidden"></div>
+  <aside id="vault-drawer" class="fixed top-0 right-0 h-full w-full sm:max-w-md glass-panel z-50 transform translate-x-full transition-transform duration-300 flex flex-col border-l border-amber-400/35">
+    <div class="p-4 sm:p-5 border-b border-cyan-400/20 flex items-center justify-between">
+      <div>
+        <h3 class="font-hud font-bold text-base text-amber-200">SQLite Document Vault</h3>
+        <p class="text-[11px] font-mono text-cyan-200/65">Optional unencrypted browser storage</p>
+      </div>
+      <button onclick="toggleVault(false)" class="p-1.5 rounded-lg hover:bg-white/10">✕</button>
+    </div>
+    <div class="p-3.5 sm:p-4 border-b border-cyan-400/15 space-y-2.5">
+      <input id="vault-search" oninput="refreshVaultUI()" type="text" placeholder="Search saved filenames or tools..." class="w-full px-3 py-2 rounded-xl bg-slate-950/70 border border-cyan-400/25 text-xs outline-none focus:border-amber-400" />
+      <div class="flex gap-2">
+        <button onclick="exportSQLiteVault()" class="flex-1 py-2 rounded-xl bg-amber-500/20 border border-amber-400/50 text-amber-100 text-xs font-bold hover:bg-amber-500/30">Export .sqlite</button>
+        <label class="flex-1 py-2 rounded-xl bg-cyan-500/20 border border-cyan-400/50 text-cyan-100 text-xs font-bold text-center cursor-pointer hover:bg-cyan-500/30">
+          Import .sqlite
+          <input type="file" accept=".sqlite,.db" class="hidden" onchange="importSQLiteVault(event)" />
+        </label>
+      </div>
+      <div class="flex gap-1.5">
+        <input id="vault-sql-input" type="text" value="SELECT id, filename, tool_used, file_size FROM documents ORDER BY id DESC" class="flex-1 min-w-0 px-2.5 py-1.5 rounded-lg bg-slate-950/80 border border-white/10 font-mono text-[11px] text-cyan-200 outline-none" />
+        <button onclick="runVaultSQL()" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 font-mono text-[11px] font-bold shrink-0">SQL</button>
+      </div>
+      <pre id="vault-sql-out" class="hidden max-h-28 overflow-auto p-2 rounded-lg bg-black/60 font-mono text-[10px] text-emerald-300"></pre>
+    </div>
+    <div id="vault-list" class="flex-1 overflow-y-auto p-3.5 sm:p-4 space-y-2.5"></div>
+  </aside>
+
+  <div id="toast-container" class="fixed bottom-4 left-3 right-3 sm:left-auto sm:right-5 sm:bottom-5 z-[60] flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- Footer -->
+  <footer class="border-t border-slate-300/30 dark:border-white/10 py-4 sm:py-5 mt-10 sm:mt-12 glass-nav">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400">
+      <p class="text-center sm:text-left">
+        <strong>Gaurxv-PDF-Verse</strong> • On-device processing
+      </p>
+      <p class="font-medium text-cyan-200/90">
+        Made with <span class="text-rose-400" aria-label="love">♥</span> by
+        <a href="https://github.com/Gaurxv-builds" target="_blank" rel="noopener noreferrer" class="text-amber-300 hover:text-cyan-300 underline decoration-amber-400/40 underline-offset-2 transition">Gaurav</a>
+      </p>
+    </div>
+  </footer>
+
+  <script type="module" src="/assets/bootstrap.js"></script>
+</body>
+</html>
